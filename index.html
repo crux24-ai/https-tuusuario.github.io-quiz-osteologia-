@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz de Osteología</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+#pregunta{
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.opcion{
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 12px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+#resultado{
+    margin-top: 20px;
+    font-size: 22px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🦴 Quiz de Osteología</h1>
+
+<h2 id="contador"></h2>
+<div id="pregunta"></div>
+
+<div id="opciones"></div>
+
+<div id="resultado"></div>
+
+<script>
+
+const preguntas = [
+
+{
+pregunta: "¿Qué estudia la osteología?",
+opciones: [
+"a) El sistema muscular",
+"b) El sistema nervioso",
+"c) El sistema esquelético",
+"d) El sistema digestivo"
+],
+correcta: 2
+},
+
+{
+pregunta: "¿Cuántos huesos tiene el esqueleto humano adulto?",
+opciones: [
+"a) 180",
+"b) 206",
+"c) 250",
+"d) 300"
+],
+correcta: 1
+},
+
+{
+pregunta: "¿Cuál de las siguientes es una función del tejido óseo?",
+opciones: [
+"a) Producción de hormonas",
+"b) Digestión",
+"c) Hematopoyesis",
+"d) Filtración sanguínea"
+],
+correcta: 2
+},
+
+{
+pregunta: "¿Qué tejido rodea las superficies articulares y aporta flexibilidad?",
+opciones: [
+"a) Músculo",
+"b) Tendón",
+"c) Ligamento",
+"d) Cartílago"
+],
+correcta: 3
+},
+
+{
+pregunta: "¿Cuál es un hueso sesamoideo?",
+opciones: [
+"a) Fémur",
+"b) Rótula",
+"c) Tibia",
+"d) Húmero"
+],
+correcta: 1
+},
+
+{
+pregunta: "¿Qué estructura recubre externamente los huesos?",
+opciones: [
+"a) Pericondrio",
+"b) Médula ósea",
+"c) Periostio",
+"d) Cartílago"
+],
+correcta: 2
+},
+
+{
+pregunta: "¿Qué tipo de hueso es el fémur?",
+opciones: [
+"a) Corto",
+"b) Plano",
+"c) Irregular",
+"d) Largo"
+],
+correcta: 3
+},
+
+{
+pregunta: "¿Cuántos huesos forman el esqueleto axial?",
+opciones: [
+"a) 80",
+"b) 126",
+"c) 206",
+"d) 60"
+],
+correcta: 0
+},
+
+{
+pregunta: "¿Qué proceso forma hueso a partir de un molde cartilaginoso?",
+opciones: [
+"a) Osificación endocondral",
+"b) Mitosis",
+"c) Hematopoyesis",
+"d) Calcificación muscular"
+],
+correcta: 0
+},
+
+{
+pregunta: "¿Cuál es un ejemplo de hueso irregular?",
+opciones: [
+"a) Vértebra",
+"b) Fémur",
+"c) Escápula",
+"d) Patela"
+],
+correcta: 0
+}
+
+];
+
+let indice = 0;
+let puntaje = 0;
+
+function cargarPregunta(){
+
+document.getElementById("contador").innerHTML =
+`Pregunta ${indice + 1} de ${preguntas.length}`;
+
+document.getElementById("pregunta").innerHTML =
+preguntas[indice].pregunta;
+
+let html = "";
+
+preguntas[indice].opciones.forEach((opcion, i) => {
+html += `
+<button class="opcion" onclick="responder(${i})">
+${opcion}
+</button>
+`;
+});
+
+document.getElementById("opciones").innerHTML = html;
+}
+
+function responder(opcionSeleccionada){
+
+if(opcionSeleccionada === preguntas[indice].correcta){
+puntaje++;
+alert("✅ Correcto");
+}else{
+alert("❌ Incorrecto");
+}
+
+indice++;
+
+if(indice < preguntas.length){
+cargarPregunta();
+}else{
+mostrarResultado();
+}
+}
+
+function mostrarResultado(){
+
+let nivel = "";
+
+if(puntaje >= 9){
+nivel = "🏆 Experto en Osteología";
+}else if(puntaje >= 7){
+nivel = "🥇 Muy buen dominio";
+}else if(puntaje >= 5){
+nivel = "🥈 Buen conocimiento";
+}else{
+nivel = "📚 Necesitas repasar";
+}
+
+document.getElementById("contador").innerHTML = "";
+document.getElementById("pregunta").innerHTML = "¡Quiz Finalizado!";
+document.getElementById("opciones").innerHTML = "";
+
+document.getElementById("resultado").innerHTML =
+`
+Puntaje: ${puntaje}/${preguntas.length}<br><br>
+${nivel}
+`;
+}
+
+cargarPregunta();
+
+</script>
+
+</body>
+</html>
